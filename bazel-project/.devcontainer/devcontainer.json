@@ -1,0 +1,27 @@
+{
+  "name": "Bazel + Gazelle CMake Extension Dev",
+  "image": "mcr.microsoft.com/devcontainers/go:1-bookworm",
+  "features": {
+    "ghcr.io/devcontainers/features/docker-in-docker:2": {},
+    "ghcr.io/devcontainers-community/features/bazel:1": {
+      "version": "latest"
+    }
+  },
+  "postCreateCommand": "bash -c 'go install github.com/bazelbuild/bazel-gazelle/cmd/gazelle@latest && echo DoneBazelGazelleSetup '",
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "golang.go",
+        "bazelbuild.vscode-bazel",
+        "ms-vscode.makefile-tools",
+        "ms-vscode.cmake-tools"
+      ]
+    }
+  },
+  "mounts": [
+    "source=${localWorkspaceFolder},target=/workspace,type=bind,consistency=cached"
+  ],
+  "remoteUser": "vscode",
+  "runArgs": ["--privileged"],
+  "workspaceFolder": "/workspace"
+}
